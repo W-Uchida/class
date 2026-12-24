@@ -50,7 +50,7 @@
 - 指を折る覚え方も！
 
 <figure>
-  <img src="../img/02-02.png" alt="2進数カウント" width="1000" height="auto">
+  <img src="../img/02-02.png" alt="2進数カウント" width="500" height="auto">
   <figcaption>2進数カウント</figcaption>
 </figure>
 
