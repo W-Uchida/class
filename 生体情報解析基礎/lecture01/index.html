@@ -645,15 +645,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#24" class="md-nav__link">
-    <span class="md-ellipsis">
-      2ビット量子化（4階調）の場合：
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#false-contour" class="md-nav__link">
     <span class="md-ellipsis">
       擬似輪郭（False Contour）：
@@ -680,7 +671,7 @@
           <li class="md-nav__item">
   <a href="#51" class="md-nav__link">
     <span class="md-ellipsis">
-      5.1 画像圧縮技術
+      5.1 画像ファイル形式
     </span>
   </a>
   
@@ -689,7 +680,7 @@
           <li class="md-nav__item">
   <a href="#52" class="md-nav__link">
     <span class="md-ellipsis">
-      5.2 画像ファイル形式
+      5.2 画像圧縮技術
     </span>
   </a>
   
@@ -1437,15 +1428,6 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#24" class="md-nav__link">
-    <span class="md-ellipsis">
-      2ビット量子化（4階調）の場合：
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#false-contour" class="md-nav__link">
     <span class="md-ellipsis">
       擬似輪郭（False Contour）：
@@ -1472,7 +1454,7 @@
           <li class="md-nav__item">
   <a href="#51" class="md-nav__link">
     <span class="md-ellipsis">
-      5.1 画像圧縮技術
+      5.1 画像ファイル形式
     </span>
   </a>
   
@@ -1481,7 +1463,7 @@
           <li class="md-nav__item">
   <a href="#52" class="md-nav__link">
     <span class="md-ellipsis">
-      5.2 画像ファイル形式
+      5.2 画像圧縮技術
     </span>
   </a>
   
@@ -1744,6 +1726,7 @@ A + 2 + 1(桁上がり分) = 13(10進数) = D
 <li>符号なし整数： 0 ～ <span class="arithmatex">\(2^n - 1\)</span><ul>
 <li>例：8ビットでは0～255（<span class="arithmatex">\(2^8 - 1 = 255\)</span>）</li>
 <li>例：10ビットでは0～1023（<span class="arithmatex">\(2^{10} - 1 = 1023\)</span>）</li>
+<li>例：RGB 8ビット（合計24ビット）ではR, G, Bそれぞれ256階調 × 256階調 × 256階調 = 16,777,216色</li>
 </ul>
 </li>
 <li>必要なビット数の計算方法：<span class="arithmatex">\(\log_2(最大値 + 1)\)</span> の切り上げ<ul>
@@ -1857,10 +1840,11 @@ $$</p>
   <figcaption>標本化間隔の影響</figcaption>
 </figure>
 
-<p>サンプリング間隔0.33秒（3.0Hz）：ナイキスト定理を満たしており、赤いサンプル点から元の信号（青線）が正確に復元できています。</p>
-<p>サンプリング間隔0.5秒（2.0Hz）：ナイキスト定理の境界条件（最高周波数の2倍）ですが、まだ元の信号を正確に復元できています。</p>
-<p>サンプリング間隔0.67秒（1.5Hz）：ナイキスト定理を満たしていないため、エイリアシングが発生し、元の信号とは異なる低周波の信号（青線）が復元されています。</p>
-<p>サンプリング間隔0.8秒（1.25Hz）：さらにサンプリング周波数が低くなり、より顕著なエイリアシングが発生しています。</p>
+<p>元の信号は正弦波で、周波数は<span class="arithmatex">\(f_{max}=1 Hz\)</span>とします。この時、ナイキスト周波数<span class="arithmatex">\(f_n=2*f_{max}=2 Hz\)</span>です。</p>
+<p>サンプリング間隔0.33秒（<span class="arithmatex">\(f_s=3.0Hz\)</span>）：ナイキスト定理を満たしており、赤いサンプル点から元の信号（青線）が正確に復元できています。</p>
+<p>サンプリング間隔0.5秒（<span class="arithmatex">\(f_s=2.0Hz\)</span>）：ナイキスト定理の境界条件（最高周波数の2倍）ですが、まだ元の信号を正確に復元できています。</p>
+<p>サンプリング間隔0.67秒（<span class="arithmatex">\(f_s=1.5Hz\)</span>）：ナイキスト定理を満たしていないため、エイリアシングが発生し、元の信号とは異なる低周波の信号（青線）が復元されています。</p>
+<p>サンプリング間隔0.8秒（<span class="arithmatex">\(f_s=1.25Hz\)</span>）：さらにサンプリング周波数が低くなり、より顕著なエイリアシングが発生しています。</p>
 <p>この図から、適切なサンプリング周波数（元の信号の最高周波数の2倍以上）でなければ、元の信号を正確に復元できないことが視覚的に理解できます。医療画像においても同様の原理が適用され、十分な標本化（解像度）が必要です。</p>
 <div style="text-align: center; margin: 20px 0;">
 <a href="../html/02/02-01.html" style="display: inline-block; padding: 12px 24px; background-color: #2563eb; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">
@@ -1930,15 +1914,6 @@ $$</p>
 $$
 \epsilon_{\max} = \pm \frac{\Delta I}{2} = \pm \frac{1.0}{2} = \pm 0.5
 $$</p>
-<h3 id="24">2ビット量子化（4階調）の場合：</h3>
-<p>量子化ステップ（分解能）：
-$$
-\Delta I = \frac{I_{\max} - I_{\min}}{2^B} = \frac{255 - 0}{2^2} = \frac{255}{4} \approx 63.75 \approx 64
-$$</p>
-<p>最大量子化誤差：
-$$
-\epsilon_{\max} = \pm \frac{\Delta I}{2} = \pm \frac{64}{2} = \pm 32
-$$</p>
 <h3 id="false-contour"><strong>擬似輪郭（False Contour）：</strong></h3>
 <p>ビット数が少ない量子化（例：3ビット）では、本来滑らかに変化すべき領域に不自然な輪郭が現れる現象が発生します。これを<strong>擬似輪郭</strong>と呼びます。</p>
 <p>この後の"【実習】 量子化シミュレーション"で確認しましょう。</p>
@@ -1950,28 +1925,7 @@ $$</p>
 
 <hr />
 <h2 id="5">5. 画像ファイル形式と圧縮</h2>
-<h3 id="51">5.1 画像圧縮技術</h3>
-<p>医療現場において、画像データを可能な限り圧縮することで効率的なデータ伝送やサーバー管理が可能になります。</p>
-<p>圧縮処理は<strong>可逆圧縮</strong>と<strong>非可逆圧縮</strong>に大別されます。</p>
-<ul>
-<li>
-<p><strong>可逆圧縮（ロスレス）：</strong></p>
-<ul>
-<li>元の画像を完全に復元可能</li>
-<li>圧縮率は一般的に2:1～3:1程度</li>
-<li>例：PNG、TIFF（LZW圧縮）、GIF</li>
-</ul>
-</li>
-<li>
-<p><strong>非可逆圧縮（ロッシー）：</strong></p>
-<ul>
-<li>人間の視覚特性を利用して、知覚しにくい情報（冗長な情報）を削減</li>
-<li>高い圧縮率（10:1～100:1）が可能だが、画質劣化が発生</li>
-<li>例：JPEG（静止画）、MPEG（動画）</li>
-</ul>
-</li>
-</ul>
-<h3 id="52">5.2 画像ファイル形式</h3>
+<h3 id="51">5.1 画像ファイル形式</h3>
 <p>ファイル形式の用途は過去国家試験に出題されています。代表的なものは覚えましょう。</p>
 <ul>
 <li>
@@ -1990,6 +1944,27 @@ $$</p>
 <li>MPEG (Moving Picture Experts Group): 動画圧縮の標準規格</li>
 <li>AVI (Audio Video Interleave): Windowsベースの動画フォーマット</li>
 <li>MP4 (MPEG-4 Part 14): 一般的なマルチメディアコンテナ</li>
+</ul>
+</li>
+</ul>
+<h3 id="52">5.2 画像圧縮技術</h3>
+<p>医療現場において、画像データを可能な限り圧縮することで効率的なデータ伝送やサーバー管理が可能になります。</p>
+<p>圧縮処理は<strong>可逆圧縮</strong>と<strong>非可逆圧縮</strong>に大別されます。</p>
+<ul>
+<li>
+<p><strong>可逆圧縮（ロスレス）：</strong></p>
+<ul>
+<li>元の画像を完全に復元可能</li>
+<li>圧縮率は一般的に2:1～3:1程度</li>
+<li>例：PNG、TIFF（LZW圧縮）、GIF</li>
+</ul>
+</li>
+<li>
+<p><strong>非可逆圧縮（ロッシー）：</strong></p>
+<ul>
+<li>人間の視覚特性を利用して、知覚しにくい情報（冗長な情報）を削減</li>
+<li>高い圧縮率（10:1～100:1）が可能だが、画質劣化が発生</li>
+<li>例：JPEG（静止画）、MPEG（動画）</li>
 </ul>
 </li>
 </ul>
@@ -2073,7 +2048,7 @@ $$</p>
     <span class="md-icon" title="最終更新日">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月24日 00:10:37 UTC">2026年12月24日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月24日 01:34:30 UTC">2026年12月24日</span>
   </span>
 
     
